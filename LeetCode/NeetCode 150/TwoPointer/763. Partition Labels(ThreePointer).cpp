@@ -17,7 +17,6 @@ public:
             ch = s[i];
             if (last_idx[ch] == -1) last_idx[ch] = i;
         }
-
         while (si <= ei && ei < n) {
             while (mi < ei) {
                 ch = s[ei];
@@ -27,8 +26,7 @@ public:
                 if (ei < last_idx[ch]) ei = last_idx[ch];
             }
             result.push_back(ei - si + 1);
-            mi = ei++;
-            si = ei;
+            si = ++ei;
         }
         return result;
     }

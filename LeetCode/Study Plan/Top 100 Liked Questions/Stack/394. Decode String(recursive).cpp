@@ -1,6 +1,6 @@
 #include <iostream>
 #include <stack>
-#include <unordered_map>
+#include <map>
 using namespace std;
 
 class Solution {
@@ -11,38 +11,48 @@ public:
         return result;
     }
 
-    string decode(unordered_map<int, int>& bracket_idxes, const string& s, int s_i, int e_i) {
+    string decode(map<int, int>& bracket_idxes, const string& s, int s_i, int e_i) {
         if (s_i > e_i) return "";
         string result = "", cur = "";
-        int first_open = -1, close = -1, idx, digit_start, repeat = 0;
-        for (int i = s_i; i <= e_i; i++)
-            if (s[i] == '[') { first_open = i; break; }
+        int first_open = -1, close, idx, digit_start, repeat = 0;
+
+        // find first open bracket and corresponding close bracket index
+        for (auto idxs: bracket_idxes)
+            if (s_i <= idxs.first && idxs.first <= e_i) { first_open = idxs.first; break; }
         if (first_open == -1) return s.substr(s_i, e_i - s_i + 1);
         close = bracket_idxes[first_open];
+
+        // find repeat number before first open bracket
         idx = first_open - 1;
         while (s_i <= idx && '0' <= s[idx] && s[idx] <= '9') {
             digit_start = idx;
             int num = s[idx] - '0';
-            repeat += (num * ten_pow(first_open - 1 - idx));
+            repeat += num * ten_pow(first_open - 1 - idx);
             idx--;
         }
+
+        // ** assemble string
+        // substring before first bracket digit, has no bracket. so just apply substr (no recursive function)
         if (s_i < digit_start) result += s.substr(s_i, digit_start - s_i);
+        // first bracket substring. multiply repeat number for inner substring(inner substring can have bracket, so apply recursive function)
         cur = decode(bracket_idxes, s, first_open + 1, close - 1);
-        // cout << "cur: " << cur << ", repeat: " << repeat <<'\n';
         for (int i = 0; i < repeat; i++) result += cur;
+        // next substring of first bracket substring. this substring also can have bracket, so apply recursive function
         if (close < e_i) result += decode(bracket_idxes, s, close + 1, e_i);
         return result;
     }
 
     string decodeString(string s) {
-        unordered_map<int, int> bracket_idxes;
+        map<int, int> bracket_idxes;
         stack<int> st; // open bracket idx
         int open_i;
         for (int i = 0; i < s.length(); i++) {
-            if (s[i] == '[') { st.push(i); continue; }
+            if (s[i] == '[') {
+                st.push(i);
+                continue;
+            }
             if (s[i] == ']') {
-                open_i = st.top();
-                st.pop();
+                open_i = st.top(); st.pop();
                 bracket_idxes[open_i] = i;
             }
         }

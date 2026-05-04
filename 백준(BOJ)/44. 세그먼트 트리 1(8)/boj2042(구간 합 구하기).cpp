@@ -32,11 +32,11 @@ void update(int leaf_idx, long long new_v) {
 }
 
 // now만 depth 가 반영된 인덱스이고, 나머지 모든 인덱스는 리프노드 depth의 인덱스
-long long sum_op(int si, int ei, int now, int l_bound, int r_bound) {
-    if (ei < l_bound || si > r_bound) return 0;
-    if (si <= l_bound && r_bound <= ei) return seg_t[now];
-    int mid = (l_bound + r_bound) / 2;
-    return sum_op(si, ei, now * 2, l_bound, mid) + sum_op(si, ei, now * 2 + 1, mid + 1, r_bound);
+long long sum_op(int leaf_si, int leaf_ei, int now, int now_leaf_l, int now_leaf_r) {
+    if (leaf_ei < now_leaf_l || leaf_si > now_leaf_r) return 0;
+    if (leaf_si <= now_leaf_l && now_leaf_r <= leaf_ei) return seg_t[now];
+    int mid = (now_leaf_l + now_leaf_r) / 2;
+    return sum_op(leaf_si, leaf_ei, now * 2, now_leaf_l, mid) + sum_op(leaf_si, leaf_ei, now * 2 + 1, mid + 1, now_leaf_r);
 }
 
 int main() {

@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <vector>
 #include <unordered_map>
+#include <unordered_set>
 #include <set>
 
 using namespace std;
@@ -16,7 +17,7 @@ void makeTwoSum(const vector<int>& nums, unordered_map<int, vector<vector<int>>>
 vector<vector<int>> threeSum(vector<int>& nums) {
     int size = nums.size(), cur, li, hi;
     unordered_map<int, vector<vector<int>>> twoSum;
-    set<vector<int>> sets;
+    unordered_set<vector<int>> sets;
     makeTwoSum(nums, twoSum);
     for (int i = 0; i < size; i++) {
         cur = nums[i];

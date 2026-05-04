@@ -4,8 +4,6 @@
 #include <climits>
 using namespace std;
 
-
-
 int maxProfit(vector<int>& prices) {
     int size = prices.size(), buy[5000] = { -prices[0], 0, } , sell[5000] = { 0 }, cool[5000] = { 0 };
     for (int i = 1; i < size; i++) {
